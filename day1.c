@@ -29,7 +29,12 @@ int main(void)
 
     for (int i = 0; i < input_max_val - 1; ++i) {
         for (int j = i + 1; j < input_max_val; ++j) {
+#ifdef PART_ONE
             if (val_often[i][1] > val_often[j][1]) {
+#else
+            if (val_often[i][1] < val_often[j][1]) {
+#endif
+
                 int t_val_often[2];
                 t_val_often[0] = val_often[i][0];
                 t_val_often[1] = val_often[i][1];
