@@ -16,8 +16,15 @@ int get_sz(char *s)
     return sz;
 }
 
-int **fill_with_zeros_and_ones(int y, int x, int arr[y][x], char *s)
+int cs(char *s)
 {
+    int x, y;
+    y = get_sz(s);
+    x = y;
+    int arr[500][500];
+
+    int count = 0;
+
     int xx, yy;
     xx = yy = 0;
     for (int i = 0; s[i] != '\0'; ++i) {
@@ -33,18 +40,16 @@ int **fill_with_zeros_and_ones(int y, int x, int arr[y][x], char *s)
             xx++;
         }
     }
-    return (int **)arr;
-}
 
-int cs(char *s)
-{
-    int x, y;
-    y = get_sz(s);
-    x = y;
-    int arr[y][x];
-    int count = 0;
+    for (int i = 0; i < y; i++) {
+        for (int j = 0; j < x; ++j) {
+            fprintf(stderr, "%d", arr[i][j]);
+        }
+        fprintf(stderr, "\n");
+    }
+        fprintf(stderr, "\n");
+        fprintf(stderr, "\n");
 
-    fill_with_zeros_and_ones(y, x, arr, s);
     for (int i = 0; i < y; i++) {
         for (int j = 0; j < x; ++j) {
             fprintf(stderr, "%d", arr[i][j]);
@@ -69,9 +74,6 @@ int cs(char *s)
                         fprintf(stderr, "%d\n", arr[i][px]);
                         fprintf(stderr, ">>>\n");
                         count++;
-                        fprintf(stderr, "count: %d\n", count);
-                        fprintf(stderr, "x: %d\n", x);
-                        fprintf(stderr, "y: %d\n", y);
                     }
                 }
             }
@@ -92,7 +94,6 @@ int main(void)
 ".....\n"
 ".....\n"
 "#...#\n";
-
     fprintf(stderr, "%s", sample1);
     fprintf(stderr, "\n");
     assert(1 == cs(sample1));
