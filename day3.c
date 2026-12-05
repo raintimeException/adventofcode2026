@@ -42,10 +42,9 @@ int cs(char *s)
     y = get_sz(s);
     x = y;
     int arr[y][x];
+    int count = 0;
 
     fill_with_zeros_and_ones(y, x, arr, s);
-
-    // now we have a clean one.
     for (int i = 0; i < y; i++) {
         for (int j = 0; j < x; ++j) {
             fprintf(stderr, "%d", arr[i][j]);
@@ -53,15 +52,39 @@ int cs(char *s)
         fprintf(stderr, "\n");
     }
 
-    fprintf(stderr, "\n");
-    fprintf(stderr, "%d\n", y);
-    fprintf(stderr, "%d\n", x);
-    return 0;
+    int border = y;
+    for (int i = 0; i < y; i++) {
+        for (int j = 0; j < x; ++j) {
+            if (arr[i][j] != 1)
+                continue;
+
+            for (int k = 1; k < border - j; ++k) {
+                if (arr[i + k][j + k] == 1) {
+                    int px = j + k;
+                    int py = i + k;
+                    if (arr[py][j] && arr[i][px]) {
+                        fprintf(stderr, "%d\n", arr[i][j]);
+                        fprintf(stderr, "%d\n", arr[i + k][j + k]);
+                        fprintf(stderr, "%d\n", arr[py][j]);
+                        fprintf(stderr, "%d\n", arr[i][px]);
+                        fprintf(stderr, ">>>\n");
+                        count++;
+                        fprintf(stderr, "count: %d\n", count);
+                        fprintf(stderr, "x: %d\n", x);
+                        fprintf(stderr, "y: %d\n", y);
+                    }
+                }
+            }
+        }
+    }
+
+
+    return count;
 }
 
 int main(void)
 {
-#if 1
+#if 0
     // these are with one square
     char *sample1 =
 "#...#\n"
@@ -103,6 +126,7 @@ int main(void)
 ".##.#\n";
     fprintf(stderr, "%s", sample4);
     fprintf(stderr, "\n");
+    fprintf(stderr, ">> %d\n", cs(sample4));
     assert(1 == cs(sample4));
 
     // these are with 2 squares
@@ -156,6 +180,7 @@ int main(void)
 "#.#.#\n";
     fprintf(stderr, "%s", sample9);
     fprintf(stderr, "\n");
+    fprintf(stderr, ">>>>%d", cs(sample9));
     assert(5 == cs(sample9));
 
     // 30
@@ -168,6 +193,7 @@ int main(void)
     fprintf(stderr, "%s", sample10);
     fprintf(stderr, "\n");
     assert(30 == cs(sample10));
+    fprintf(stderr, ">>> %d\n", cs(sample10));
 
 
 #else
