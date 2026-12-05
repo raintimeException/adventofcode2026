@@ -33,7 +33,7 @@ int **fill_with_zeros_and_ones(int y, int x, int arr[y][x], char *s)
             xx++;
         }
     }
-    return arr;
+    return (int **)arr;
 }
 
 int cs(char *s)
@@ -44,6 +44,8 @@ int cs(char *s)
     int arr[y][x];
 
     fill_with_zeros_and_ones(y, x, arr, s);
+
+    // now we have a clean one.
     for (int i = 0; i < y; i++) {
         for (int j = 0; j < x; ++j) {
             fprintf(stderr, "%d", arr[i][j]);
